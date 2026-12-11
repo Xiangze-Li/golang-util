@@ -13,12 +13,12 @@ func SliceND[T any](size0 int, sizeRest ...int) any {
 	}
 
 	t := reflect.SliceOf(reflect.TypeOf(*new(T)))
-	for i := 0; i < len(sizeRest); i++ {
+	for range sizeRest {
 		t = reflect.SliceOf(t)
 	}
 	slice := reflect.MakeSlice(t, size0, size0)
 
-	for i := 0; i < size0; i++ {
+	for i := range size0 {
 		slice.Index(i).Set(reflect.ValueOf(SliceND[T](sizeRest[0], sizeRest[1:]...)))
 	}
 
@@ -34,7 +34,7 @@ func Diff[S ~[]E, E comparable](l, r S) int {
 		return -1
 	}
 	diff := 0
-	for i := 0; i < len(l); i++ {
+	for i := range len(l) {
 		if l[i] != r[i] {
 			diff++
 		}
@@ -65,7 +65,7 @@ func clone(s any) any {
 		return vn.Interface()
 	}
 
-	for i := 0; i < vs.Len(); i++ {
+	for i := range vs.Len() {
 		vn.Index(i).Set(reflect.ValueOf(clone(vs.Index(i).Interface())))
 	}
 	return vn.Interface()
@@ -81,25 +81,7 @@ func Clone[E any](s []E) []E {
 		return c
 	}
 	for i := range s {
-		c[i] = clone(s[i]).(E)
+		c[i] = clone(s[i]).(E) //nolint:errcheck // ...
 	}
 	return c
-}
-
-// ReduceIndex reduces a slice to a single value using a given function.
-//
-// The 2nd argument to the reduce function f is the index of the current element.
-func ReduceIndex[S ~[]E, E any, R any](s S, f func(R, int, E) R, init R) R {
-	for i, e := range s {
-		init = f(init, i, e)
-	}
-	return init
-}
-
-// ReduceMap reduces a map to a single value using a given function.
-func ReduceMap[K comparable, V any, R any](m map[K]V, f func(R, K, V) R, init R) R {
-	for k, v := range m {
-		init = f(init, k, v)
-	}
-	return init
 }

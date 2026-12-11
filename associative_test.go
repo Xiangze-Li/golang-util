@@ -10,6 +10,8 @@ import (
 )
 
 func TestAssociative(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name string
 		exec func() any
@@ -64,6 +66,8 @@ func TestAssociative(t *testing.T) {
 }
 
 func TestToVis(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name string
 		exec func() any

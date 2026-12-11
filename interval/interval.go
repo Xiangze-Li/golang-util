@@ -3,12 +3,14 @@ package interval
 import (
 	"cmp"
 	"slices"
+	"strconv"
+	"strings"
 )
 
 // Interval represents a left closed, right open interval [Lower, Upper).
 type Interval struct {
-	Lower int64
-	Upper int64
+	Lower int
+	Upper int
 }
 
 // Compare compares two intervals.
@@ -22,24 +24,45 @@ func (i Interval) Compare(rhs Interval) int {
 }
 
 // Shift shifts the interval by the given offset.
-func (i Interval) Shift(offset int64) Interval {
+func (i Interval) Shift(offset int) Interval {
 	return Interval{i.Lower + offset, i.Upper + offset}
 }
 
+type Intervals []Interval
+
 // Merge sorts and merges contiguous or overlapping intervals.
-func Merge(intervals []Interval) []Interval {
-	if len(intervals) == 0 {
-		return intervals
+func (is Intervals) Merge() Intervals {
+	if len(is) == 0 {
+		return is
 	}
 
-	slices.SortFunc(intervals, func(l, r Interval) int { return l.Compare(r) })
+	slices.SortFunc(is, func(l, r Interval) int { return l.Compare(r) })
 	var result []Interval
-	for _, i := range intervals {
+	for _, i := range is {
 		if len(result) == 0 || result[len(result)-1].Upper < i.Lower {
 			result = append(result, i)
 		} else if result[len(result)-1].Upper < i.Upper {
 			result[len(result)-1].Upper = i.Upper
 		}
 	}
-	return result
+	return Intervals(result)
+}
+
+func (is Intervals) String() string {
+	b := strings.Builder{}
+	for _, iv := range is {
+		for j := iv.Lower; j < iv.Upper; j++ {
+			b.WriteString(strconv.Itoa(j))
+			b.WriteString(" ")
+		}
+	}
+	return b.String()[:b.Len()-1]
+}
+
+func (is Intervals) Len() int {
+	count := 0
+	for _, iv := range is {
+		count += iv.Upper - iv.Lower
+	}
+	return count
 }

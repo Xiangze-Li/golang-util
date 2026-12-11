@@ -8,9 +8,11 @@ import (
 )
 
 func TestMust(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name string
-		val  interface{}
+		val  any
 		err  error
 	}{
 		{
@@ -41,6 +43,8 @@ func TestMust(t *testing.T) {
 }
 
 func TestAssert(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name string
 		cond bool

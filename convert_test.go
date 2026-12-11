@@ -1,3 +1,5 @@
+//nolint:exhaustruct // ...
+
 package util_test
 
 import (
@@ -8,6 +10,8 @@ import (
 )
 
 func TestArrayStrToUint64(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name      string
 		args      []string
@@ -58,6 +62,8 @@ func TestArrayStrToUint64(t *testing.T) {
 }
 
 func TestArrayStrToInt64(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name      string
 		args      []string
@@ -113,6 +119,8 @@ func TestArrayStrToInt64(t *testing.T) {
 }
 
 func TestArrayStrToFloat64(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name      string
 		args      []string
